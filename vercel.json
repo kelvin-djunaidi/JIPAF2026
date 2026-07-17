@@ -1,9 +1,5 @@
 {
   "cleanUrls": true,
-  "routes": [
-    { "src": "/style.css", "dest": "/style.css" },
-    { "src": "/app.js", "dest": "/app.js" },
-    { "src": "/asset/(.*)", "dest": "/asset/$1" },
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
+  "buildCommand": "",
+  "outputDirectory": "."
 }
