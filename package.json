@@ -1,0 +1,13 @@
+{
+  "name": "jipaf2026",
+  "version": "1.0.0",
+  "description": "Jakarta International Performing Arts Festival 2026 – Living Histories / Moving Futures",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["jipaf", "arts", "festival", "jakarta"],
+  "author": "",
+  "license": "ISC"
+}
