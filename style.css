@@ -228,6 +228,14 @@ body {
   transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
+/* Hide the collaborate text when home is not active */
+.panel#home:not(.active) .hero__collaborate {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
 /* Hide the scribble overlay when home is not active */
 .panel#home:not(.active) .scribble {
   opacity: 0 !important;
@@ -238,12 +246,14 @@ body {
 }
 
 .hero__collaborate {
+  position: absolute;
+  bottom: 8%;
+  left: 61%;
   font-size: clamp(12px, 1.2vw, 15px);
   line-height: 1.65;
   color: var(--black);
   pointer-events: all;
-  margin-left: 58%;
-  margin-bottom: 5%;
+  z-index: 20;
 }
 
 .hero__collaborate strong {
@@ -633,12 +643,16 @@ body {
   .page-wrap {
     position: relative;
     top: var(--nav-h);
-    left: 1vw;
-    width: 98vw;
+    left: 0% !important;
+    width: 100vw !important;
     height: auto !important;
     min-height: calc(100vh - var(--nav-h));
     overflow-y: visible !important;
     padding-bottom: 80px;
+  }
+
+  .panel {
+    overflow: visible !important;
   }
 
   .navbar {
@@ -682,26 +696,36 @@ body {
   .hero__left {
     position: absolute;
     top: 0;
-    left: 2%;
-    width: 96%;
-    padding: 20px 0 0 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     z-index: 10;
+    pointer-events: none;
   }
 
   .hero__subtitle {
+    position: absolute !important;
+    top: 2%;
+    left: 4%;
+    width: 50%;
     font-size: 13px;
     line-height: 1.4;
-    width: 60%;
-    margin-bottom: 25px;
   }
 
   .hero__title {
-    font-size: 32px;
+    position: absolute !important;
+    top: 15%;
+    left: 13%;
+    width: 90%;
+    font-size: 40px;
     line-height: 1.1;
-    margin-bottom: 20px;
   }
 
   .hero__tagline {
+    position: absolute !important;
+    top: 24%;
+    left: 50%;
+    width: 80%;
     font-size: 14px;
     line-height: 1.4;
   }
@@ -714,17 +738,19 @@ body {
 
   /* Asset 15 - woman (top right) */
   .tile--asset15 {
-    top: 70px;
-    right: 18%;
-    width: 32%;
-    height: 145px;
+    top: 1%;
+    left: auto !important;
+    right: 20%;
+    width: 18%;
+    height: 10%;
     z-index: 6;
   }
 
   /* Asset 14 - green dancer (overlaps woman right) */
   .tile--asset14 {
-    top: 135px;
-    right: 2%;
+    top: 7%;
+    left: auto !important;
+    right: 0%;
     width: 34%;
     height: 110px;
     z-index: 5;
@@ -732,105 +758,117 @@ body {
 
   /* Asset 23 - orange/red dancers fabric (below tagline) */
   .tile--asset23 {
-    top: 360px;
-    left: 27%;
-    width: 28%;
-    height: 80px;
+    top: 32%;
+    left: 22%;
+    width: 20%;
     z-index: 5;
   }
 
   /* Asset 20 - veil fabric green (below tagline left) */
   .tile--asset20 {
-    top: 430px;
-    left: 10%;
-    width: 35%;
-    height: 70px;
+    top: 68%;
+    left: 12%;
+    width: 25%;
+    height: 7%;
     z-index: 4;
   }
 
   /* Asset 16 - dancer fabric (below Asset 23 right) */
   .tile--asset16 {
-    top: 440px;
+    top: 40%;
+    left: auto !important;
     right: 12%;
-    width: 22%;
-    height: 110px;
+    width: 15%;
+    height: 8%;
     z-index: 4;
   }
 
   /* Asset 24 - performer shadow green (middle-low) */
   .tile--asset24 {
-    top: 545px;
+    top: 53%;
+    left: auto !important;
     right: 32%;
-    width: 34%;
-    height: 105px;
+    width: 20%;
     z-index: 5;
   }
 
   /* Asset 22 - paper performer (lower left) */
   .tile--asset22 {
-    top: 700px;
-    left: 9%;
-    width: 38%;
-    height: 190px;
+    top: 73%;
+    left: 1%;
+    width: 30%;
+    height: 18%;
     z-index: 4;
   }
 
   /* Asset 17 - architecture (lower right) */
   .tile--asset17 {
-    top: 575px;
+    top: 55%;
     right: 8%;
-    width: 32%;
-    height: 175px;
+    width: 28%;
+    height: 20%;
     z-index: 4;
   }
 
   /* Asset 18 - orange dancer (lower middle) */
   .tile--asset18 {
-    top: 685px;
-    right: 35%;
-    width: 25%;
-    height: 90px;
+    top: 70%;
+    left: 52%;
+    width: 18%;
+    height: 8%;
     z-index: 6;
   }
 
   /* Asset 21 - Cikini building (bottom left) */
   .tile--asset21 {
-    top: 865px;
-    left: 19%;
-    width: 28%;
-    height: 90px;
+    top: 92%;
+    left: 13%;
+    width: 20%;
+    height: 8%;
+    z-index: 5;
+  }
+
+  /* Asset 19 - performer orange (middle right) */
+  .tile--asset19 {
+    top: 41%;
+    left: 4%;
+    width: 26%;
+    height: 5%;
     z-index: 5;
   }
 
   /* --- Text & Date placements on mobile --- */
   .hero__bottom {
     position: absolute;
-    bottom: 30px;
+    top: 0;
     left: 0;
-    right: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 0 4%;
-    gap: 15px;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    display: block;
   }
 
   .hero__collaborate {
-    position: absolute;
-    top: -555px;
-    /* positioned on the left near shadow dancer */
-    left: 4%;
-    margin-left: 0;
-    margin-bottom: 0;
-    font-size: 13.5px;
+    position: absolute !important;
+    top: 55%;
+    left: auto !important;
+    right: 40%;
     width: 45%;
+    font-size: 13.5px;
     line-height: 1.5;
+    pointer-events: auto;
   }
 
   .hero__date {
+    position: absolute !important;
+
+    bottom: 2%;
+    right: 4%;
+    display: flex;
+    flex-direction: column;
     align-items: flex-end;
-    margin-top: auto;
+    pointer-events: auto;
   }
 
   .date-line {
@@ -844,11 +882,12 @@ body {
   /* Show scribble on mobile home only using vertical mobile Asset 25m.webp */
   .scribble {
     display: block !important;
-    position: absolute;
-    top: 0%;
+    position: relative;
+    top: 10%;
     left: 0%;
     width: 100%;
-    height: 100%;
+    max-width: 600px;
+    min-height: 90%;
     z-index: 30;
     pointer-events: none;
     mix-blend-mode: multiply;
