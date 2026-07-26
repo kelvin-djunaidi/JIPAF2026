@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumah Raden Saleh – JIPAF 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html,
+    body {
+      width: 100%;
+      height: auto;
+      overflow-y: auto !important;
+      display: block !important;
+    }
+
+    .detail-wrap {
+      padding: 120px 6% 6% 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .back-btn {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--black);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      transition: transform 0.2s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateX(-4px);
+    }
+
+    .detail-header {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .detail-title {
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--black);
+    }
+
+    .detail-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 4px 10px;
+      border-radius: 4px;
+      width: fit-content;
+      color: var(--black);
+    }
+
+    .detail-hero-img {
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .translation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .translation-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .translation-lang {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 2px solid var(--black);
+      padding-bottom: 8px;
+      color: #666;
+    }
+
+    .translation-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .translation-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="navbar__logo" aria-label="JIPAF 2026 Home">
+      <img src="asset/LogoJPAF2026.jpeg" alt="JIPAF 2026 Logo" class="navbar__logo-img" />
+    </a>
+    <nav class="navbar__links">
+      <a href="index.html#home" class="nav-link">HOME</a>
+      <a href="index.html#news" class="nav-link active">STORIES</a>
+      <a href="index.html#events" class="nav-link">EVENTS</a>
+      <a href="index.html#about" class="nav-link">ABOUT US</a>
+      <a href="index.html#partners" class="nav-link">PARTNERS</a>
+    </nav>
+  </header>
+
+  <main class="detail-wrap">
+    <a href="index.html#news" class="back-btn">&#10229; Back to Stories</a>
+
+    <div class="detail-header">
+      <span class="detail-tag">EST. 1860</span>
+      <h1 class="detail-title">Rumah Raden Saleh</h1>
+    </div>
+
+    <div class="translation-grid">
+      <div class="translation-column">
+        <span class="translation-lang">English</span>
+        <p class="translation-text">Near Cikini Hospital stands a grand mansion resembling a European castle—Raden
+          Saleh's House, located on Jalan Raden Saleh in Cikini. In 1852, after spending twenty years in Europe, the
+          renowned Indonesian painter Raden Saleh returned to the Dutch East Indies. He was appointed as a conservator
+          of paintings for the colonial government, producing portraits and landscapes while also serving as court
+          painter to the Javanese royal family. During a stay in Semarang, he met Christoffel Nicolaas Winckelhaagen, a
+          wealthy young widow of German descent. The two later married and moved to Batavia, where they purchased a
+          large estate in Cikini from Captain Antony Adriaanz.
+        </p>
+        <p class="translation-text">Raden Saleh built his residence between 1857 and 1858, designing the house himself.
+          He sought to recreate the memories of his nine-month stay at Callenberg Castle (Schloss Callenberg) in
+          Germany, an experience that had left a profound impression on him. Inspired by the castle's architecture, he
+          envisioned bringing a similar atmosphere to Batavia. Although Callenberg Castle displays an eclectic
+          architectural style, it is predominantly influenced by the Gothic Revival (Neo-Gothic) movement.
+        </p>
+        <p class="translation-text">The mansion reflected Raden Saleh's broader ambition to position himself on equal
+          cultural footing with Europeans, particularly the Dutch. His years in Europe had extended far beyond artistic
+          training. In addition to studying painting, he immersed himself in mathematics, geography, mechanics, and
+          other scientific disciplines, cultivating a deep familiarity with European intellectual life. His marriage to
+          a German woman and the decision to design his residence in a distinctly European style can be understood as
+          part of this aspiration. Nevertheless, despite his remarkable achievements, colonial society continued to view
+          Raden Saleh primarily through the lens of racial hierarchy.
+        </p>
+        <p class="translation-text">Like many European castles, the house features decorative battlements along its
+          roofline (entablature), directly inspired by Callenberg Castle. The building follows a formal, symmetrical
+          composition, with a central focal point balanced by identical wings on either side. Neoclassical influences
+          are visible in its Doric columns, heavy cornices, and the elegant French-style balustrades that adorn the
+          balconies. The tall, imposing doors further reinforce the grandeur of the residence, while the spacious
+          central hall functioned as a ballroom for social gatherings and formal receptions.
+        </p>
+        <p class="translation-text">Raden Saleh's contribution to Jakarta extended well beyond architecture and
+          painting. During the 1860s, the Batavia Society for Flora and Fauna (Cultuur Vereniging Planten en Dierentuin
+          te Batavia) was searching for land to establish a botanical and zoological garden but was unable to secure a
+          suitable site. In 1864, Raden Saleh donated the extensive grounds surrounding his residence to the society,
+          enabling the establishment of Batavia's Botanical and Zoological Garden (Planten-en Dierentuin).
+        </p>
+        <p class="translation-text">Over time, the garden evolved into far more than a scientific institution. In
+          addition to its collections of plants and animals, it became a popular recreational destination featuring
+          attractions such as amusement rides, a cinema, and cultural performances. One notable event was a staging of
+          Oedipus Rex in August 1922, performed against an elaborate installation resembling a Greek temple.
+        </p>
+        <p class="translation-text">In recognition of his generosity, Raden Saleh was honored as an honorary member of
+          the society, and both his name and photograph appeared in the commemorative publication celebrating the 75th
+          anniversary (1864–1939) of the Bataviasche Planten-en Dierentuin. During the Japanese occupation, the zoo was
+          renamed Taman Raden Saleh.
+        </p>
+        <p class="translation-text">In 1964, under the administration of Jakarta Governor Dr. Soemarno, preparations
+          began to relocate the zoo to a larger site in Ragunan, South Jakarta. The move was completed in 1966, when
+          Governor Major General Ali Sadikin officially inaugurated the new facility under its present name, Ragunan
+          Wildlife Park (Taman Margasatwa Ragunan). The former estate of Raden Saleh thus remains a pivotal site in
+          Jakarta's cultural and environmental history, connecting the legacy of Indonesia's pioneering modern painter
+          with the origins of the city's first botanical and zoological garden.
+        </p>
+      </div>
+      <div class="translation-column">
+        <span class="translation-lang">Bahasa Indonesia</span>
+        <p class="translation-text">Di sekitaran Rumah Sakit Cikini, ada sebuah bangunan berbentuk seperti istana, dan
+          bangunan tersebut adalah Rumah Raden Saleh, yang terletak di Jl. Raden Saleh, Cikini. Tahun 1852, sepulang
+          dari residensi di Eropa selama 20 tahun, Raden Saleh kembali ke Indonesia, dan kemudian ia bekerja sebagai
+          konservator lukisan pemerintahan kolonial, mengerjakan lukisan potret dan pemandangan, serta menjadi pelukis
+          keluarga Kerajaan Jawa masa itu. Ketika berada di Semarang, ia berkenalan dengan seorang janda muda kaya
+          keturunan Jerman, bernama Christoffel Nicolaas Winckelhaagen. Mereka kemudian akhirnya menikah dan pindah ke
+          Jakarta, sampai kemudian membeli sebidang tanah di Cikini milik Capt. Antony Adriaanz.
+        </p>
+        <p class="translation-text">Raden Saleh membangun rumah besar di Cikini pada 1857/1858, dan Ia mendesain sendiri
+          rumahnya, karena ingin membawa pengalamannya semasa di Jerman selama 9 bulan, adalah pengalaman yang
+          menyenangkan, khususnya saat ia sempat tinggal di di Callenberg Castle (Schloss Callenberg), dimana Ia ingin
+          memindahkan pengalaman tersebut di Batavia. Callenberg Castle. secara umum berlanggam eklektik, namun sebagian
+          besar memang dipengaruhi oleh langgam Gothic Revival/Neo Gothic. Ambisi Raden Saleh adalah ingin setara dengan
+          Eropa, khususnya adalah orang Belanda. Pengalamanya semasa di Eropa, Ia bukan saja belajar melukis sebagaimana
+          para seniman Eropa mempelajarinya. Ia juga mempelajari matematika, geografi, mekanika, dan ilmu pasti lainnya,
+          dan menjadikannya merasa mengenal Eropa. Kemudian Raden Saleh menikahi orang Eropa Jerman, sampai mendesain
+          rumahnya yang juga bergaya Eropa, sebagai usahanya untuk menjadi setara dengan orang Eropa. Namun nampaknya,
+          kolonial Belanda sendiri masih memandang Raden Saleh.
+        </p>
+        <p class="translation-text">Sebagaimana layaknya istana pada umumnya, Raden Saleh menambahkan detail kotak-kotak
+          pada pinggir atapnya (entablature) sesuai dengan bentuk Istana Callenberg sebagai inspirasi desainnya. Secara
+          komposisi, rumah Raden Saleh berbentuk formal atau simetri, yang memiliki focal point di tengah dengan bentuk
+          yang sama di kedua sisi (kanan dan kiri). Sentuhan neo klasik bisa kita lihat ornamen pada tiang-tiang kolom
+          klasik berbentuk doric dan penggunaan cornice (list dinding) yang tebal. Kemudian terdapat sentuhan neo klasik
+          Perancis pada penggunaan bentuk tiang-tiang baluster yang khas pada balkonnya. Pintu-pintunya berukuran tinggi
+          dan besar, sehingga terkesan mewah bak istana. Pada bagian ruang tengah yang berukuran besar, biasa digunakan
+          sebagai ballroom untuk pesta.
+        </p>
+        <p class="translation-text">Pada masa itu, Perhimpunan Penyayang Flora dan Fauna Batavia (Cultuur Vereniging
+          Planten en Dierentuin at Batavia), membutuhkan lahan untuk dijadikan tempat penelitian tanaman dan binatang
+          (Planten-en Dierentuin). Namun pihak perhimpunan tidak mendapatkan lahan, dan akhirnya pada 1864, Raden Saleh
+          menghibahkan halaman rumahnya di Cikini yang sangat luas, untuk di jadikan kebun tanaman dan binatang yang
+          diinisiasi oleh Perhimpunan Penyayang Flora dan Fauna Batavia. Dalam perkembangannya Kebun tanaman dan
+          Binatang Batavia, bukan saja tempat koleksi hewan dan tumbuh-tumbuhan, namun didalamnya juga ada tempat
+          hiburan, macam bom-bom car, ruang menonton film, dan juga pernah dilangsungkan pertunjukan “Oedipus Rex”
+          dengan latar panggung instalasi Kuil Yunani pada Agustus 1922. Nama dan foto Raden Saleh sendiri dicantumkan
+          dalam buku peringatan 75 Tahun (1864-1939), Bataviasche Planten-en Dierentuin, sebagai anggota kehormatan atas
+          kedermawanannya dalam menyediakan lahan bagi berdirinya kebun raya tanaman dan binatang. Dan kebun binatang
+          ini berubah nama menjadi Taman Raden Saleh pada masa penjajahan Jepang, sampai akhirnya pada tahun 1964, pada
+          masa Gubernur DKI Jakarta Dr. Soemarno dibentuk Badan Persiapan Pelaksanaan Pembangunan Kebun Binatang, yang
+          akan dipindahkan ke daerah Ragunan Jakarta Selatan. Dan akhirnya pada 1966, diresmikanlah Kebun Binatang
+          Ragunan oleh Gubernur DKI Jakarta Mayor Jenderal Ali Sadikin dengan nama Taman Margasatwa Ragunan.
+        </p>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

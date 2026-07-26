@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugu Kunstkring Palais – JIPAF 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html,
+    body {
+      width: 100%;
+      height: auto;
+      overflow-y: auto !important;
+      display: block !important;
+    }
+
+    .detail-wrap {
+      padding: 120px 6% 6% 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .back-btn {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--black);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      transition: transform 0.2s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateX(-4px);
+    }
+
+    .detail-header {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .detail-title {
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--black);
+    }
+
+    .detail-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 4px 10px;
+      border-radius: 4px;
+      width: fit-content;
+      color: var(--black);
+    }
+
+    .detail-hero-img {
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .translation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .translation-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .translation-lang {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 2px solid var(--black);
+      padding-bottom: 8px;
+      color: #666;
+    }
+
+    .translation-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .translation-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="navbar__logo" aria-label="JIPAF 2026 Home">
+      <img src="asset/LogoJPAF2026.jpeg" alt="JIPAF 2026 Logo" class="navbar__logo-img" />
+    </a>
+    <nav class="navbar__links">
+      <a href="index.html#home" class="nav-link">HOME</a>
+      <a href="index.html#news" class="nav-link active">STORIES</a>
+      <a href="index.html#events" class="nav-link">EVENTS</a>
+      <a href="index.html#about" class="nav-link">ABOUT US</a>
+      <a href="index.html#partners" class="nav-link">PARTNERS</a>
+    </nav>
+  </header>
+
+  <main class="detail-wrap">
+    <a href="index.html#news" class="back-btn">&#10229; Back to Stories</a>
+
+    <div class="detail-header">
+      <span class="detail-tag">EST. 1914</span>
+      <h1 class="detail-title">Tugu Kunstkring Palais</h1>
+    </div>
+
+    <div class="translation-grid">
+      <div class="translation-column">
+        <span class="translation-lang">English</span>
+        <p class="translation-text">One of the most iconic heritage buildings in the Menteng district is Kunstkring,
+          located on Teuku Umar Street in the Gondangdia area. Originally known as the Bataviasche Kunstkring (Batavia
+          Art Circle), the institution was inaugurated by the Governor-General of the Dutch East Indies, A.W.F.
+          Idenburg, in April 1914. The building was designed by the Dutch architect Pieter Moojen in the Art Nouveau
+          style, making it one of the most distinctive architectural achievements among the colonial-era buildings in
+          Menteng, Central Jakarta.
+        </p>
+        <p class="translation-text">Pieter Moojen was a prominent Dutch architect who introduced new architectural
+          approaches to the Dutch East Indies by integrating vernacular principles into his designs, taking into account
+          local climate, materials, and human resources. Beyond its architectural significance, the Bataviasche
+          Kunstkring served as the central institution overseeing art circles in several major colonial cities,
+          including Bandung, Surabaya, and Semarang. It organized a wide range of cultural programs, such as music and
+          theatre performances. During the 1920s and 1930s, the institution expanded its activities to include
+          exhibitions of fine art, which were typically held on the second floor of the building.
+        </p>
+        <p class="translation-text">In addition to its architectural importance, the Bataviasche Kunstkring occupies a
+          significant place in the history of Indonesian art. Many prestigious exhibitions featuring internationally
+          renowned artists were held there, establishing the venue as one of the leading art institutions of its time.
+          In 1937, for example, the Kunstkring presented works from the collection of P.A. Regnault, including paintings
+          by Vincent van Gogh, Pablo Picasso, Marc Chagall, Kees van Dongen, and other influential European artists.
+          These exhibitions profoundly influenced the development of modern Indonesian art, particularly the work of S.
+          Sudjojono, who would later become one of Indonesia's most important modern painters.
+        </p>
+        <p class="translation-text">The exclusivity of the Bataviasche Kunstkring was reflected not only in its
+          architecture and highly selective exhibition program but also in its audience policies. Visitors were required
+          to purchase an entrance ticket costing approximately 25 Dutch East Indies cents (gulden), wear formal European
+          attire, and possess at least a working knowledge of the Dutch language. Such requirements reinforced the
+          institution's elite status and positioned exhibitions at the Kunstkring as prestigious cultural events
+          primarily attended by the colonial upper class.
+        </p>
+        <p class="translation-text">A newspaper report published in the Dutch East Indies in 1938 announced the
+          exhibition of S. Sudjojono's painting Children and a Cat alongside works by the European artist Frida
+          Holleman. This marked a significant milestone in the history of Indonesian art, as it represented one of the
+          earliest occasions on which an Indigenous Indonesian artist was given the opportunity to exhibit at the
+          Bataviasche Kunstkring. Sudjojono subsequently emerged as a leading figure in Indonesia's modern art movement.
+        </p>
+        <p class="translation-text">A further landmark occurred on 7 May 1941, when Persagi (Persatuan Ahli-ahli Gambar
+          Indonesia / Association of Indonesian Drawing Experts)—the pioneering organization of modern Indonesian
+          artists founded in part by S. Sudjojono—was granted the opportunity to hold an exhibition at the Bataviasche
+          Kunstkring. Approximately sixty works were exhibited by artists including Agus Djaya, Abdoelsalam, Raden Agoes
+          Djajasoeminta, Herbert Hoetagaloeng, Iton Lasmana, Sjoeaib Sastradiwirja, Raden Soediardjo, S. Soedjojono,
+          G.A. Soekirno, Raden Mas Soemitro, Raden Mas Soeromo, Raden Mas Soerono, Rameli, S. Toetoer, and Emlria
+          Soenassa Wama'na Poetri Al'alam.
+        </p>
+        <p class="translation-text">The Persagi exhibition at the Bataviasche Kunstkring became one of the defining
+          milestones in the emergence of modern Indonesian art. It demonstrated that Indigenous Indonesian artists were
+          capable of standing on equal footing with their European counterparts within the field of fine arts.
+          Contemporary newspapers in the Dutch East Indies even described several Persagi exhibitors as self-taught
+          artists, highlighting the remarkable achievements they attained despite lacking formal European academic
+          training.
+        </p>
+      </div>
+      <div class="translation-column">
+        <span class="translation-lang">Bahasa Indonesia</span>
+        <p class="translation-text">Satu di antara bangunan ikonik di wilayah Menteng adalah Kunstkring. Terletak di
+          Jalan Teuku Umar, kawasan Gondangdia, Menteng, bangunan ini dulu dikenal sebagai Bataviasche Kunstkring, yang
+          artinya Lingkaran Seni Batavia yang diresmikan oleh Gubernur Jenderal Belanda A.W. Frederick Idenburg pada
+          April 1914. Arsitek yang dipercaya membangun Kunstkring adalah Pieter Moojen, dengan gaya art nouveau yang
+          merupakan satu di antara pencapaiannya yang paling unik di antara karya-karya bangunan lainnya yang berada di
+          wilayah Menteng, Jakarta Pusat. Pieter Moojen sendiri adalah arsitek asal Belanda yang dikenal membawa
+          pembaharuan arsitektur di Hindia Belanda pada masa itu, dengan ide-ide desain yang berbasis pada potensi
+          vernakular, seperti sumber daya manusia dan iklim dalam mendesain sebuah bangunan. Bataviasche Kunstkring
+          sendiri adalah lembaga yang membawahi lingkaran seni di kota lain seperti Bandung, Surabaya, dan Semarang.
+          Bataviasche Kunstkring sendiri banyak membuat program-program kesenian, seperti musik, teater, dan pada
+          periode 1920-an, dan pada tahun 1930-an gedung tersebut memulai program pameran karya-karya seni rupa, yang
+          biasa berlangsung di lantai dua gedung Bataviasche Kunstkring.</p>
+        <p class="translation-text">Selain merupakan bangunan yang ikonik, gedung Bataviasche Kunstkring juga menyimpan
+          narasi-narasi masa lalu tentang seni yang sama-sama ikonik. Beberapa pameran besar dan karya-karya penting
+          dunia pernah dipamerkan di gedung yang kini menjadi restoran berkelas. Pada periode tersebut, pameran yang
+          diadakan di Bataviasche Kunstkring menjadi barometer seni pada masanya. Beberapa pameran karya-karya dunia
+          yang penting di antaranya adalah karya seni rupa koleksi P.A. Regnault, seperti Vincent van Gogh, Pablo
+          Picasso, Marc Chagall, Kees van Dongen, dan seniman penting lainnya, pada tahun 1937. Pameran karya-karya
+          dunia ini sangat mempengaruhi seniman modern Indonesia yang penting, S. Sudjojono.
+        </p>
+        <p class="translation-text">Kesan eksklusif Bataviasche Kunstkring bukan saja terlihat pada bangunan dan kurasi
+          karya-karya seni rupa yang dianggap penting dan boleh berpameran di Bataviasche Kunstkring, tetapi mereka juga
+          mengkurasi penonton yang datang dengan cara seperti membayar tiket masuk sekitar 25 sen Gulden, berpakaian
+          formal ala Eropa, serta setidaknya penonton mampu berbahasa Belanda. Hal ini membuat seniman yang berpameran
+          di Bataviasche Kunstkring semakin bergengsi, semacam rekreasi para elite Hindia Belanda pada masanya.
+        </p>
+        <p class="translation-text">Dalam sebuah pemberitaan salah satu media massa di Hindia tahun 1938, Bataviasche
+          Kunstkring mengumumkan karya S. Sudjojono, berjudul "Children and a Cat", bersama karya seniman Eropa Frida
+          Holleman. Artinya, sebuah pencapaian artistik bagi sejarah seni rupa Indonesia, yang memberi tempat kepada
+          kelompok pribumi untuk berpameran di Bataviasche Kunstkring. Dan nama di dalam bangunan yang menjadi perhatian
+          adalah S. Sudjojono. Pelukis penting Indonesia ini mulai dikenal sebagai seniman modern pada masa itu. Di
+          kemudian hari, pada 7 Mei 1941, Persagi (Persatuan Ahli-ahli Gambar Indonesia) yang merupakan organisasi
+          seniman modern Indonesia masa itu, yang juga dipelopori oleh S. Sudjojono akhirnya mendapatkan kesempatan
+          berpameran di Bataviasche Kunstkring. Ada sekitar 60 karya Persagi, dengan nama-nama seniman di antaranya Agus
+          Djaya, Abdoelsalam, Raden Agoes Djajasoeminta, Herbert Hoetagaloeng, Iton Lasmana, Sjoeaib Sastradiwirja,
+          Raden Soediardjo, S. Soedjojono, G. A. Soekirno, Raden Mas Soemitro, Raden Mas Soeromo, Raden Mas Soerono,
+          Rameli, S. Toetoer, dan Emlria Soenassa Wama'na Poetri Al'alam. Pameran Persagi di Bataviasche Kunstkring
+          menjadi satu di antara sejumlah tonggak seni modern Indonesia di kemudian hari, yang menetapkan bahwa kaum
+          pribumi mampu berada di posisi setara di bidang seni, khususnya seni rupa, dengan seniman asing. Sebuah
+          pemberitaan media di Hindia Belanda pada masa itu menyebut sebagian seniman Persagi yang berpameran di
+          Bataviasche Kunstkring pada masa itu sebagai seniman otodidak. </p>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>
