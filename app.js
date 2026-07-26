@@ -62,6 +62,12 @@ if (logoLink) {
     if (homeLink) homeLink.click();
   });
 }
+// Expandable events toggle
+document.querySelectorAll('.collapsible-event').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('expanded');
+  });
+});
 
 // Initial check on load
 updateNavbarState();
