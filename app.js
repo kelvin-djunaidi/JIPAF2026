@@ -35,9 +35,36 @@ navLinks.querySelectorAll('.nav-link').forEach(link => {
         panel.classList.remove('active');
       });
       targetPanel.classList.add('active');
+      updateNavbarState();
     }
   });
 });
+
+// Update navbar state class depending on whether Home is active
+function updateNavbarState() {
+  const navbar = document.getElementById('navbar');
+  const homePanel = document.getElementById('home');
+  if (navbar && homePanel) {
+    if (homePanel.classList.contains('active')) {
+      navbar.classList.add('navbar--transparent');
+    } else {
+      navbar.classList.remove('navbar--transparent');
+    }
+  }
+}
+
+// Logo click switches to home
+const logoLink = document.getElementById('logo-link');
+if (logoLink) {
+  logoLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    const homeLink = document.getElementById('nav-home');
+    if (homeLink) homeLink.click();
+  });
+}
+
+// Initial check on load
+updateNavbarState();
 
 // ── Tile hover micro-animation stagger on load ─────────
 const tiles = document.querySelectorAll('.tile');

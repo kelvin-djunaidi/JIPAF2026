@@ -38,11 +38,10 @@ body {
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 .page-wrap {
   position: fixed;
-  top: var(--nav-h);
-  /* start right below the navbar */
+  top: 1vh;
   left: 1vw;
   width: 98vw;
-  height: calc(98vh - var(--nav-h));
+  height: 98vh;
   /* fill remaining height with 1vh gap at bottom */
   overflow: hidden;
   border-radius: 4px;
@@ -65,6 +64,21 @@ body {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease;
+}
+
+/* Transparent Navbar styles when Home panel is active */
+.navbar.navbar--transparent {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.navbar.navbar--transparent .navbar__logo-img {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .navbar__logo-img {
@@ -73,6 +87,7 @@ body {
   width: auto;
   display: block;
   object-fit: contain;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .navbar__links {
@@ -242,7 +257,16 @@ body {
   visibility: hidden !important;
   pointer-events: none !important;
   transition: opacity 0.4s ease, visibility 0.4s ease;
-  display: none !important;
+}
+
+/* Desktop-only background for home panel */
+@media (min-width: 601px) {
+  .panel#home {
+    background-image: url('asset/Assets Webpage/BackgroundLandscapewebp.webp');
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
+  }
 }
 
 .hero__collaborate {
@@ -432,6 +456,12 @@ body {
   flex-direction: column;
   justify-content: flex-start;
   overflow-y: auto;
+}
+
+@media (min-width: 601px) {
+  .panel__content {
+    padding-top: calc(var(--nav-h) + 24px);
+  }
 }
 
 .panel__title {
@@ -691,6 +721,10 @@ body {
     opacity: 0;
     transform: none;
     transition: opacity 0.4s ease;
+    background-image: url('asset/Assets Webpage/BackgroundPotrait.webp');
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
   }
 
   .panel#home.active {
