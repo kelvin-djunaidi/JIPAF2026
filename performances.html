@@ -203,6 +203,58 @@
       color: var(--black);
     }
 
+    /* Gallery and Avatar layouts */
+    .perf-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+      margin-top: 10px;
+    }
+
+    .perf-gallery__img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 6px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      background-color: #eee;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .perf-gallery__img:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .artist-bio-layout {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .artist-bio-avatar {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-color: #ddd;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 576px) {
+      .artist-bio-layout {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .perf-gallery__img {
+        height: 260px;
+      }
+    }
+
+
     /* Premium abstract graphic box */
     .perf-visual {
       width: 100%;
@@ -328,7 +380,11 @@
         </div>
         <h2 class="perf-title">Klinik Tubuh Kartografi Cikini Kramat</h2>
         <div class="perf-artists">Laboratorium Tubuh — Tony Broer & Wail Irsyad (Bandung)</div>
-        <div class="perf-visual">Klinik Tubuh Kartografi Cikini Kramat</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/SAM_1315.jpg" alt="Klinik Tubuh Kartografi Performance" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/archive_98.jpg" alt="Lab Tubuh Walk" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p><strong>Performative Intervention Method on the Colonial Cartography of Cikini–Kramat</strong></p>
@@ -354,7 +410,12 @@
         </div>
         <h2 class="perf-title">Cici Celine</h2>
         <div class="perf-artists">Rifa Annida & Patrick Hartono</div>
-        <div class="perf-visual">Cici Celine</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/Ellipsis_contemporary_a_Circle_of_Mind_2024.jpg" alt="Ellipsis a Circle of Mind" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/Pohon_Keluarga_2024.jpg" alt="Pohon Keluarga performance" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/Rifa_F2-5.png" alt="Cici Celine web interface screen" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p>Cici Celine is an immersive technology-based performance project that reconsiders the meanings of performativity, immersive experience, and technological accessibility within the context of Southeast Asia. Unlike many immersive performances that rely on expensive equipment, specialized devices, and computational infrastructures that remain unevenly available across the region, this project develops a web-based interactive system that audiences can access directly through their own smartphones. The system employs MediaPipe, machine learning, regression models, and WebGL to capture and translate the performer's movements into real-time audiovisual experiences. In this framework, the smartphone functions not merely as a screen for viewing the performance, but also as a computational device, an interactive interface, and an active component of the performative experience. At the same time, the project responds to the growing culture of live-streamed performances in Indonesia by transforming what is typically a passive remote viewing experience into one that is interactive, personal, and distributed.</p>
@@ -365,8 +426,14 @@
         <div class="artist-card">
           <h3 class="artist-card__title">Artist / Group Biography</h3>
           <div class="artist-card__bio">
-            <p><span class="artist-card__name">Rifa Annida</span> is a choreographer and professional dancer with over 8 years of experience in performing arts, contemporary dance, and traditional dance. She is committed to exploring cultural narratives through movement and the body, and is actively involved in teaching, choreography, and the development of dance as an art form.</p>
-            <p><span class="artist-card__name">Patrick Hartono</span> is a lecturer in Digital Media (Interaction) at RMIT University Vietnam, previously teaching Computational Arts at Goldsmiths, University of London. His practice explores electroacoustic music, generative visuals, NIME, and creative machine learning through computational and emerging technologies.</p>
+            <div class="artist-bio-layout">
+              <img src="asset/Assets Webpage/choreography,_Profile_Picture.jpg" alt="Rifa Annida Avatar" class="artist-bio-avatar" />
+              <p><span class="artist-card__name">Rifa Annida</span> is a choreographer and professional dancer with over 8 years of experience in performing arts, contemporary dance, and traditional dance. She is committed to exploring cultural narratives through movement and the body, and is actively involved in teaching, choreography, and the development of dance as an art form.</p>
+            </div>
+            <div class="artist-bio-layout" style="margin-top: 15px;">
+              <img src="asset/Assets Webpage/Patrick_Hartono_Photo.png" alt="Patrick Hartono Avatar" class="artist-bio-avatar" />
+              <p><span class="artist-card__name">Patrick Hartono</span> is a lecturer in Digital Media (Interaction) at RMIT University Vietnam, previously teaching Computational Arts at Goldsmiths, University of London. His practice explores electroacoustic music, generative visuals, NIME, and creative machine learning through computational and emerging technologies.</p>
+            </div>
           </div>
         </div>
       </article>
@@ -379,7 +446,11 @@
         </div>
         <h2 class="perf-title">Interstice</h2>
         <div class="perf-artists">Pungo Teater (Jakarta)</div>
-        <div class="perf-visual">Pungo Teater</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/Ruang_Wkwk.jpeg_Batas.jpg" alt="Pungo Teater Ruang Batas" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/Ruang_Wkwk.jpeg" alt="Pungo Teater Performance Action" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p>This work is based on the idea that the human body is not neutral, but shaped by social constructions formed from birth. The way people think, move, speak, and make decisions is influenced by values, norms, and habits from their social environment. This idea aligns with Peter L. Berger’s theory of social construction, which explains that social reality is created through externalization, objectivation, and internalization, until it becomes something that feels natural and unquestioned within individuals.</p>
@@ -405,7 +476,11 @@
         </div>
         <h2 class="perf-title">The Swaying Birdcage</h2>
         <div class="perf-artists">Minami Nakayashiki (Tokyo, Japan) & Darlane Litaay</div>
-        <div class="perf-visual">The Swaying Birdcage</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/TSB1_Ernest.JPG.jpg" alt="The Swaying Birdcage scene 1" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/TSB7_Ernest.JPG.jpg" alt="The Swaying Birdcage scene 2" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p>The Swaying Birdcage was developed during an artist-in-residence program in Bandung, Indonesia. It is based on an earlier project, <em>Interference Patterns of Birds and Humans (2025)</em>, which explores the body as something that responds to the environment and communicates with others without words through listening to birdsong.</p>
@@ -418,7 +493,10 @@
           <h3 class="artist-card__title">Artist / Group Biography</h3>
           <div class="artist-card__bio">
             <p><span class="artist-card__name">Minami Nakayashiki</span> discovered dance in her first year of junior high school. Through the release of human emotions, sensations, and suppressed desires, she crafts choreography with delicate yet expressive movements. Her work embodies an introspective quality, examining the inescapable influences of society on the body.</p>
-            <p><span class="artist-card__name">Darlane Litaay</span> performs, lives, and absorbs the events of wherever their body is and moves. Born in Papua, Darlane has lived for extended periods in Yogyakarta and Brooklyn for study. Currently, Darlane is dedicating service at ISBI Tanah Papua.</p>
+            <div class="artist-bio-layout" style="margin-top: 15px;">
+              <img src="asset/Assets Webpage/PHOTO-2024-07-21-12-14-25.jpg" alt="Darlane Litaay Avatar" class="artist-bio-avatar" />
+              <p><span class="artist-card__name">Darlane Litaay</span> performs, lives, and absorbs the events of wherever their body is and moves. Born in Papua, Darlane has lived for extended periods in Yogyakarta and Brooklyn for study. Currently, Darlane is dedicating service at ISBI Tanah Papua.</p>
+            </div>
           </div>
         </div>
       </article>
@@ -431,7 +509,11 @@
         </div>
         <h2 class="perf-title">Hydraulic State</h2>
         <div class="perf-artists">Pat Toh (Singapura)</div>
-        <div class="perf-visual">Hydraulic State</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/IMG_7735.png" alt="Hydraulic State performance" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/Adam_Wheeler.png" alt="Hydraulic State documentation" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p>In the modern landscape, water is rarely allowed to be wild. Water is dammed, piped, filtered, and commodified—forced into a state of predictable, sanitized utility. In Hydraulic State, this structural domestication serves as a direct mirror for the human body under capitalism. Just as civil engineering straight jackets the river, social institutions discipline, measure, and tame the flesh, demanding a sterile, hyper-efficient performance of daily life.</p>
@@ -442,7 +524,10 @@
         <div class="artist-card">
           <h3 class="artist-card__title">Artist / Group Biography</h3>
           <div class="artist-card__bio">
-            <p><span class="artist-card__name">Pat Toh</span> is a cross-disciplinary artist whose practice centres the body as a site of inquiry into how we are shaped by the systems we inhabit. Drawing from the language of fitness, endurance, and physical training, she creates stripped-back performances that explore labour, exhaustion, adaptation, and survival.</p>
+            <div class="artist-bio-layout">
+              <img src="asset/Assets Webpage/Headshot_and_Dan_Yeo.jpg" alt="Pat Toh Avatar" class="artist-bio-avatar" />
+              <p><span class="artist-card__name">Pat Toh</span> is a cross-disciplinary artist whose practice centres the body as a site of inquiry into how we are shaped by the systems we inhabit. Drawing from the language of fitness, endurance, and physical training, she creates stripped-back performances that explore labour, exhaustion, adaptation, and survival.</p>
+            </div>
           </div>
         </div>
       </article>
@@ -455,7 +540,11 @@
         </div>
         <h2 class="perf-title">Impromptu — A(I) Conversation with the Building</h2>
         <div class="perf-artists">925 POETICA (Bandung) & Try Anggara (Jakarta)</div>
-        <div class="perf-visual">Impromptu</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/Impromptu.jpg" alt="Impromptu performance" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/impromptu_Museum_2.jpg" alt="Impromptu interior lecture scene" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p><strong>What if the building refused its own history?</strong></p>
@@ -483,7 +572,11 @@
         </div>
         <h2 class="perf-title">Improvisation, Jakarta, 260801</h2>
         <div class="perf-artists">Renick Bell (Amerika)</div>
-        <div class="perf-visual">Improvisation, Jakarta</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/renick-jakarta-25-diyonandaa-573-edit.jpg" alt="Renick Bell live algorave" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/renick-bell-2024-by-tin-nguyen-edit.jpg" alt="Renick Bell performance portrait" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p>Konduktiva is a tool for making music by writing code, built in JavaScript. Rather than arranging sounds by hand in normal music software, the user writes small programs that describe patterns of notes and rhythms, and changes them while they are playing so the music evolves live. Its creator, the artist and programmer Renick Bell, builds up loops, layers them, and transforms them on the fly, while Konduktiva keeps precise musical time and sends the notes out to sound-making programs like SuperCollider or a DAW to actually produce the audio. He performs with it in real time at algorave and experimental electronic music shows, typing and editing code on stage so the audience watches the music being written and reshaped as it happens.</p>
@@ -505,7 +598,11 @@
         </div>
         <h2 class="perf-title">Tergusur di Bawah Panji Adil Makmur</h2>
         <div class="perf-artists">Wayang Kampung Sebelah (Solo)</div>
-        <div class="perf-visual">Tergusur di Bawah Panji</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/Adegan_Bangunjiwo.jpg" alt="Wayang performance scene" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/Jlitheng_band_Suparman.jpg" alt="Wayang Kampung Sebelah musicians" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p>Wayang Kampung Sebelah is available for public performances and accepts invitations to perform at a wide range of events and occasions.</p>
@@ -528,7 +625,11 @@
         </div>
         <h2 class="perf-title">Beautiful Chaos : Kata Warga</h2>
         <div class="perf-artists">Kelompok Pojok (Jakarta)</div>
-        <div class="perf-visual">Beautiful Chaos</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/4_Luh_shaped_Dambo_Anggara.jpeg" alt="Beautiful Chaos performance instrument" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/GELANGGANG-119_individual_Jose_Riandi.jpeg" alt="Beautiful Chaos scene photo" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p>Beautiful Chaos tells the stories of three performers—Dewi Sutjiati, Loudy, and Ary Satria—through their lived experiences of life in Jakarta.</p>
@@ -553,7 +654,11 @@
         </div>
         <h2 class="perf-title">In Flux: No Land for Mothers</h2>
         <div class="perf-artists">Opera Aperta (Ukraina) & Studio Klampisan (Banyuwangi)</div>
-        <div class="perf-visual">In Flux</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/IMG_7693.jpg" alt="In Flux vocal performance" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/in_flux_2.jpg" alt="In Flux ritual action" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p>Inspired by the rituals of Seblang Bakungan, Vodinnia Kusta, and Rusalii, this performance reflects on what remains of the relationship between humans, the land, and their ancestors.</p>
@@ -564,9 +669,15 @@
         <div class="artist-card">
           <h3 class="artist-card__title">Artist / Group Biography</h3>
           <div class="artist-card__bio">
-            <p><span class="artist-card__name">Opera Aperta</span> (Julia Mykolaichuk and Yuliia Vitraniuk) are Ukrainian traditional singers and performers who blend authentic vocal traditions with contemporary and experimental practices. Together, they bring rich backgrounds in traditional singing, research, and cross-genre collaboration into their artistic practice.</p>
-            <p><span class="artist-card__name">Studio Klampisan</span> is a cross-disciplinary art collaboration platform with the community. Based in Banyuwangi, Indonesia, they create spaces where artists and residents can gather to explore the body, memory, knowledge, and local history.</p>
-            <p><span class="artist-card__name">Ukrainian Institute</span> is a state institution dedicated to spotlighting Ukrainian culture globally and nurturing profound cultural ties with other countries and peoples. Since 2018, the Institute has worked worldwide with the head office in Kyiv.</p>
+            <div class="artist-bio-layout">
+              <img src="asset/Assets Webpage/ph_by_practice._Portrait_Daryna_Fedosenko.JPG.jpg" alt="Opera Aperta Portrait" class="artist-bio-avatar" />
+              <p><span class="artist-card__name">Opera Aperta</span> (Julia Mykolaichuk and Yuliia Vitraniuk) are Ukrainian traditional singers and performers who blend authentic vocal traditions with contemporary and experimental practices. Together, they bring rich backgrounds in traditional singing, research, and cross-genre collaboration into their artistic practice.</p>
+            </div>
+            <div class="artist-bio-layout" style="margin-top: 15px;">
+              <img src="asset/Assets Webpage/Profile_Picture_Studio_Klampisan_and_X_Opera_Aperta.jpg" alt="Studio Klampisan Portrait" class="artist-bio-avatar" />
+              <p><span class="artist-card__name">Studio Klampisan</span> is a cross-disciplinary art collaboration platform with the community. Based in Banyuwangi, Indonesia, they create spaces where artists and residents can gather to explore the body, memory, knowledge, and local history.</p>
+            </div>
+            <p style="margin-top: 10px;"><span class="artist-card__name">Ukrainian Institute</span> is a state institution dedicated to spotlighting Ukrainian culture globally and nurturing profound cultural ties with other countries and peoples. Since 2018, the Institute has worked worldwide with the head office in Kyiv.</p>
           </div>
         </div>
       </article>
@@ -579,7 +690,12 @@
         </div>
         <h2 class="perf-title">“Seuduk, Semati”</h2>
         <div class="perf-artists">Prodi Teater IKJ dan FM Project</div>
-        <div class="perf-visual">Seuduk, Semati</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/20241107_210137_Original.jpg" alt="Seuduk Semati dining setup" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/20241108_193802_Original.jpg" alt="Seuduk Semati interactive theater" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/IMG_9725.jpeg" alt="Nasi Uduk performance details" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p>This performance is rooted in the idea that a city cannot be understood solely through its grand history, monuments, or the dominant narratives that define its image—its skyscrapers, traffic congestion, floods, or relentless urban rhythm. Rather, the city's most honest memories are preserved in everyday practices that continue to be performed and unconsciously passed from one generation to the next. From this perspective, nasi uduk—commonly recognized as both a culinary staple and a symbol of everyday resilience—becomes a medium through which Jakarta can be read and understood.</p>
@@ -605,7 +721,12 @@
         </div>
         <h2 class="perf-title">Serpihan Tubuh Pulau Tenggelam</h2>
         <div class="perf-artists">Irwan Ahmett, Tita Salina and INTERTIDAL - Jakarta</div>
-        <div class="perf-visual">Serpihan Tubuh Pulau Tenggelam</div>
+        
+        <div class="perf-gallery">
+          <img src="asset/Assets Webpage/18_crop_opsi.jpg" alt="Pulau Tenggelam shoreline" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/DSCF0324.jpg" alt="Pulau Tenggelam performance walk" class="perf-gallery__img" />
+          <img src="asset/Assets Webpage/floating.jpg.jpeg" alt="Floating bodies in water" class="perf-gallery__img" />
+        </div>
         
         <div class="perf-desc">
           <p>After <em>Embracing the Island</em> comes to an end, the memories carried by the body do not simply dissolve. They scatter into fragments that continue to drift. Some are carried away by the eastern wind, settling into mud or caught within the folds of clothing. Some travel with sweat as bodies embrace the trunks of dead trees. Others merge with newly reclaimed land whose boundaries are redrawn in the name of infrastructure.</p>
@@ -620,12 +741,7 @@
             <p><span class="artist-card__name">Intertidal</span> (Irwan Ahmett and Tita Salina) is an artist duo from Jakarta who use art to trace the relationship between humans, power, nature, and history. Their practice grows through collaboration with activists, scientists, fishermen, and coastal communities, with research, travel, and direct field engagement as inseparable parts of their process.</p>
           </div>
         </div>
-      </article>
-
-    </section>
-  </main>
-
-  <script>
+   <script>
     // In-page navigation and active class switching
     const sidebarLinks = document.querySelectorAll('.perf-menu__link');
     const sections = document.querySelectorAll('.perf-section');
