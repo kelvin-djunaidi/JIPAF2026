@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performances & Artists – JIPAF 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html,
+    body {
+      width: 100%;
+      height: auto;
+      overflow-y: auto !important;
+      display: block !important;
+      background-color: #fafafa;
+    }
+
+    .performances-container {
+      padding: 120px 6% 6% 6%;
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 60px;
+      position: relative;
+    }
+
+    .back-btn {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--black);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      transition: transform 0.2s ease;
+      grid-column: 1 / -1;
+      margin-bottom: -20px;
+    }
+
+    .back-btn:hover {
+      transform: translateX(-4px);
+    }
+
+    /* Floating Side Navigation */
+    .perf-sidebar {
+      position: sticky;
+      top: 110px;
+      height: fit-content;
+      max-height: calc(100vh - 150px);
+      overflow-y: auto;
+      padding-right: 15px;
+      border-right: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .perf-sidebar__title {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #888;
+      margin-bottom: 20px;
+    }
+
+    .perf-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .perf-menu__link {
+      font-size: 14px;
+      font-weight: 500;
+      color: #666;
+      text-decoration: none;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+      display: block;
+      line-height: 1.3;
+    }
+
+    .perf-menu__link:hover {
+      color: var(--black);
+      padding-left: 4px;
+    }
+
+    /* Active navigation highlighting via scroll spy or manual links */
+    .perf-menu__link.active {
+      color: var(--black);
+      font-weight: 700;
+      border-left: 2px solid var(--black);
+      padding-left: 8px;
+    }
+
+    /* Content Area */
+    .perf-content {
+      display: flex;
+      flex-direction: column;
+      gap: 100px;
+    }
+
+    .perf-section {
+      scroll-margin-top: 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      padding-bottom: 60px;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.15);
+    }
+
+    .perf-section:last-child {
+      border-bottom: none;
+    }
+
+    .perf-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .perf-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--black);
+      color: var(--white);
+      padding: 3px 8px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .perf-venue {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.05);
+      color: #555;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    .perf-title {
+      font-size: clamp(24px, 3vw, 42px);
+      font-weight: 800;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .perf-artists {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: #555;
+      margin-top: -10px;
+    }
+
+    .perf-desc {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Artist Bio Card */
+    .artist-card {
+      background: #f1f1f1;
+      border-left: 4px solid var(--black);
+      padding: 24px 30px;
+      margin-top: 10px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .artist-card__title {
+      font-family: var(--mono);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #555;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .artist-card__bio {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #444;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .artist-card__name {
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    /* Premium abstract graphic box */
+    .perf-visual {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #111 0%, #333 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.15);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .perf-visual::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 10px);
+      animation: pan 60s linear infinite;
+    }
+
+    @keyframes pan {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-50%, -50%); }
+    }
+
+    @media (max-width: 992px) {
+      .performances-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .perf-sidebar {
+        position: static;
+        height: auto;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        padding-right: 0;
+        padding-bottom: 25px;
+      }
+
+      .perf-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .perf-menu__link {
+        background: #eee;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+      }
+
+      .perf-menu__link:hover {
+        padding-left: 12px;
+        background: #ddd;
+      }
+
+      .perf-menu__link.active {
+        background: var(--black);
+        color: var(--white);
+        border-left: none;
+        padding-left: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="navbar__logo" aria-label="JIPAF 2026 Home">
+      <img src="asset/LogoJPAF2026.jpeg" alt="JIPAF 2026 Logo" class="navbar__logo-img" />
+    </a>
+    <nav class="navbar__links">
+      <a href="index.html#home" class="nav-link">HOME</a>
+      <a href="index.html#news" class="nav-link">STORIES</a>
+      <a href="index.html#events" class="nav-link active">EVENTS</a>
+      <a href="index.html#about" class="nav-link">ABOUT US</a>
+      <a href="index.html#partners" class="nav-link">PARTNERS</a>
+    </nav>
+  </header>
+
+  <main class="performances-container">
+    <a href="index.html#events" class="back-btn">&#10229; Back to Events Schedule</a>
+
+    <!-- Sidebar Navigation -->
+    <aside class="perf-sidebar">
+      <div class="perf-sidebar__title">Directory</div>
+      <ul class="perf-menu">
+        <li><a href="#klinik-tubuh" class="perf-menu__link active">Klinik Tubuh Kartografi</a></li>
+        <li><a href="#cici-celine" class="perf-menu__link">Cici Celine</a></li>
+        <li><a href="#pungo-teater" class="perf-menu__link">Pungo Teater</a></li>
+        <li><a href="#swaying-birdcage" class="perf-menu__link">The Swaying Birdcage</a></li>
+        <li><a href="#hydraulic-state" class="perf-menu__link">Hydraulic State</a></li>
+        <li><a href="#impromptu" class="perf-menu__link">Impromptu</a></li>
+        <li><a href="#improvisation" class="perf-menu__link">Improvisation, Jakarta</a></li>
+        <li><a href="#tergusur" class="perf-menu__link">Tergusur di Bawah Panji</a></li>
+        <li><a href="#beautiful-chaos" class="perf-menu__link">Beautiful Chaos</a></li>
+        <li><a href="#in-flux" class="perf-menu__link">In Flux: No Land for Mothers</a></li>
+        <li><a href="#seuduk-semati" class="perf-menu__link">Seuduk, Semati</a></li>
+        <li><a href="#pulau-tenggelam" class="perf-menu__link">Serpihan Tubuh Pulau Tenggelam</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <section class="perf-content">
+
+      <!-- Klinik Tubuh Kartografi -->
+      <article class="perf-section" id="klinik-tubuh">
+        <div class="perf-meta">
+          <span class="perf-tag">July 29-30 & Aug 2</span>
+          <span class="perf-venue">Kawasan Cikini</span>
+        </div>
+        <h2 class="perf-title">Klinik Tubuh Kartografi Cikini Kramat</h2>
+        <div class="perf-artists">Laboratorium Tubuh — Tony Broer & Wail Irsyad (Bandung)</div>
+        <div class="perf-visual">Klinik Tubuh Kartografi Cikini Kramat</div>
+        
+        <div class="perf-desc">
+          <p><strong>Performative Intervention Method on the Colonial Cartography of Cikini–Kramat</strong></p>
+          <p>Tubuh Jalanan (The Street Body) is a body theatre methodology that treats public space as a site for training, artistic creation, and the embodied reading of history. Drawing upon the historical development of the Cikini–Kramat district, the project approaches the city not as a backdrop for performance, but as a historical body that continues to bear the layered traces of colonialism—from elite residential developments in the Dutch East Indies and urban infrastructure to the contemporary transformation of public space.</p>
+          <p>The intervention unfolds along a route mapped through the colonial cartography of Cikini toward Kramat Dormitory (Asrama Kramat). Each site is approached as a node of memory, connecting the history of urban development, patterns of mobility, and the power relations that have shaped Jakarta's urban landscape. Rather than representing historical events, the performers' bodies activate the relationships between body, space, and memory through performative actions unfolding in the present moment.</p>
+          <p>This practice develops what may be described as Stone Calisthenics (Kalistenik Batu), a training method devised by Tony Broer that combines physical discipline with an embodied reading of historical space. Each movement is not intended to achieve athletic excellence, but to cultivate a bodily awareness of material resistance, changing topography, the rhythms of the city, and the social atmosphere embedded within each site. Tubuh Jalanan thus proposes a body theatre methodology that integrates walking with stone as a performative material, reactivating the relationships between body, history, and urban space.</p>
+          <p>Rather than interpreting colonial cartography through documentary narratives, the project offers an embodied mode of historical inquiry in which history is experienced as an active force that continues to shape bodies in the present. The intervention does not permanently alter the sites themselves; instead, it transforms the way bodies perceive, inhabit, and make meaning of urban space. In doing so, the city becomes simultaneously a training ground, an artistic medium, and a living archive that is continually produced through performative action.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Laboratorium Tubuh</span> (Wail Irsyad and Tony Broer) are theater artists from Bandung, sharing a focus on the body as the foundation of actor training. Irsyad works on body performance and practice-based research, while Broer has built an international career exploring the body through acting, directing, and studies in Japanese Noh and Butoh.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cici Celine -->
+      <article class="perf-section" id="cici-celine">
+        <div class="perf-meta">
+          <span class="perf-tag">July 29-30 & July 31</span>
+          <span class="perf-venue">Kawasan Cikini / Teater Tuti</span>
+        </div>
+        <h2 class="perf-title">Cici Celine</h2>
+        <div class="perf-artists">Rifa Annida & Patrick Hartono</div>
+        <div class="perf-visual">Cici Celine</div>
+        
+        <div class="perf-desc">
+          <p>Cici Celine is an immersive technology-based performance project that reconsiders the meanings of performativity, immersive experience, and technological accessibility within the context of Southeast Asia. Unlike many immersive performances that rely on expensive equipment, specialized devices, and computational infrastructures that remain unevenly available across the region, this project develops a web-based interactive system that audiences can access directly through their own smartphones. The system employs MediaPipe, machine learning, regression models, and WebGL to capture and translate the performer's movements into real-time audiovisual experiences. In this framework, the smartphone functions not merely as a screen for viewing the performance, but also as a computational device, an interactive interface, and an active component of the performative experience. At the same time, the project responds to the growing culture of live-streamed performances in Indonesia by transforming what is typically a passive remote viewing experience into one that is interactive, personal, and distributed.</p>
+          <p>The character Cici Celine serves as the conceptual core of the project—a fictional persona constructed from popular stereotypes surrounding Chinese Indonesian women, particularly the figure of the "Cici PIK", an identity widely circulated and reproduced through social media. Through exaggerated costumes, gestures, visual language, facial expressions, and social media aesthetics, Cici Celine does more than simply embody this stereotype. Instead, the character interrogates how ethnicity, social class, femininity, lifestyle, and body image are constructed for digital consumption. Cici Celine exists somewhere between a human performer, an avatar, an influencer, and an algorithmic object, continually shaped by cameras, digital platforms, and user interactions. In doing so, the project uses digital performativity to reveal that the identity of the "Cici PIK" is neither fixed nor inherent, but rather a social construct that is continuously performed, reproduced, modified, and negotiated through technology and social media culture.</p>
+          <p>The musical dimension of Cici Celine also challenges the aesthetic conventions commonly associated with immersive technology-based artworks, which are often characterized by electroacoustic composition, glitch aesthetics, experimental sound, or forms of digital abstraction. Rather than adopting these conventions, the project embraces DJ remix music, drawing from Indonesia's popular culture, public entertainment, live-streaming practices, and social media environments. This approach creates an experience that is more accessible, communicative, and immediately recognizable to broader audiences without diminishing the technological sophistication underpinning the performance. The DJ remix soundtrack functions not merely as accompaniment but as an integral component in constructing Cici Celine's persona, shaping the performative atmosphere, and mediating interactions between the performer's movements, the audiovisual system, and the audience's mobile devices. By bringing together machine learning and WebGL technologies with the aesthetics of Indonesian popular music, the project seeks to expand the notion of immersive performance beyond exclusive artistic languages, demonstrating that immersive experiences can emerge from everyday digital culture and the lived realities of contemporary society.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Rifa Annida</span> is a choreographer and professional dancer with over 8 years of experience in performing arts, contemporary dance, and traditional dance. She is committed to exploring cultural narratives through movement and the body, and is actively involved in teaching, choreography, and the development of dance as an art form.</p>
+            <p><span class="artist-card__name">Patrick Hartono</span> is a lecturer in Digital Media (Interaction) at RMIT University Vietnam, previously teaching Computational Arts at Goldsmiths, University of London. His practice explores electroacoustic music, generative visuals, NIME, and creative machine learning through computational and emerging technologies.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pungo Teater -->
+      <article class="perf-section" id="pungo-teater">
+        <div class="perf-meta">
+          <span class="perf-tag">Friday, 31 July</span>
+          <span class="perf-venue">Selasar Raden Saleh</span>
+        </div>
+        <h2 class="perf-title">Interstice</h2>
+        <div class="perf-artists">Pungo Teater (Jakarta)</div>
+        <div class="perf-visual">Pungo Teater</div>
+        
+        <div class="perf-desc">
+          <p>This work is based on the idea that the human body is not neutral, but shaped by social constructions formed from birth. The way people think, move, speak, and make decisions is influenced by values, norms, and habits from their social environment. This idea aligns with Peter L. Berger’s theory of social construction, which explains that social reality is created through externalization, objectivation, and internalization, until it becomes something that feels natural and unquestioned within individuals.</p>
+          <p>The performance focuses on a main performer who comes from a strongly structured social environment. This environment shapes how the performer sees the world and creates invisible limits that control the body. These limits are not physical, but appear as fear, hesitation, guilt, and resistance toward unfamiliar situations.</p>
+          <p>A box is used as the main visual element, symbolizing the social space that has formed the performer. Inside this confined space, the performer repeats limited and controlled movements. When the desire to move beyond this space appears, other performers enter as representations of social boundaries. They block, guide, pull, and push the main performer back into familiar patterns. Instead of being enemies, they represent internalized social values that continue to influence the performer’s actions.</p>
+          <p>Throughout the performance, the main performer’s body becomes a space of conflict between the desire for change and the strong influence of social construction. The challenges faced are not only external, but also come from within, as the body carries social memories through internalization. These boundaries reflect experiences shared by many people when entering new environments with different values from their place of origin.</p>
+          <p>Through movement and visual composition, this work shows how social construction works invisibly to shape behavior, decisions, and courage. Rather than viewing social construction as something negative, the performance encourages reflection on how identity is continuously shaped by society, while still allowing the possibility of change when encountering new social realities.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Pungo Teater</span> is a theater arts community established in 2023, driven by the shared aspirations and concerns of individuals seeking a space to create and develop the performing arts in Indonesia.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- The Swaying Birdcage -->
+      <article class="perf-section" id="swaying-birdcage">
+        <div class="perf-meta">
+          <span class="perf-tag">Friday, 31 July</span>
+          <span class="perf-venue">Teater Tuti & Selasar Raden Saleh</span>
+        </div>
+        <h2 class="perf-title">The Swaying Birdcage</h2>
+        <div class="perf-artists">Minami Nakayashiki (Tokyo, Japan) & Darlane Litaay</div>
+        <div class="perf-visual">The Swaying Birdcage</div>
+        
+        <div class="perf-desc">
+          <p>The Swaying Birdcage was developed during an artist-in-residence program in Bandung, Indonesia. It is based on an earlier project, <em>Interference Patterns of Birds and Humans (2025)</em>, which explores the body as something that responds to the environment and communicates with others without words through listening to birdsong.</p>
+          <p>In Bandung, I found a very different relationship between birds and people. Although I often heard beautiful birdsong while walking through the city, I realized that almost all of it came from birds kept in cages. The city was also filled with the sounds of cars, motorcycles, and the daily call to prayer. Discovering the culture of Kicau Mania, where people keep and celebrate songbirds, was another important experience.</p>
+          <p>While searching for nature, I found myself in a carefully designed university campus and began to feel like a bird inside a cage. By observing the relationship between birds and humans, I started to imagine the structure of urban life.</p>
+          <p>The performance also incorporates Indonesia's karaoke culture, exploring the cultural overlap between Japan and Indonesia through sound, movement, and the shared act of singing.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Minami Nakayashiki</span> discovered dance in her first year of junior high school. Through the release of human emotions, sensations, and suppressed desires, she crafts choreography with delicate yet expressive movements. Her work embodies an introspective quality, examining the inescapable influences of society on the body.</p>
+            <p><span class="artist-card__name">Darlane Litaay</span> performs, lives, and absorbs the events of wherever their body is and moves. Born in Papua, Darlane has lived for extended periods in Yogyakarta and Brooklyn for study. Currently, Darlane is dedicating service at ISBI Tanah Papua.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Hydraulic State -->
+      <article class="perf-section" id="hydraulic-state">
+        <div class="perf-meta">
+          <span class="perf-tag">Saturday, 1 August</span>
+          <span class="perf-venue">Tugu Kunstkring Palais</span>
+        </div>
+        <h2 class="perf-title">Hydraulic State</h2>
+        <div class="perf-artists">Pat Toh (Singapura)</div>
+        <div class="perf-visual">Hydraulic State</div>
+        
+        <div class="perf-desc">
+          <p>In the modern landscape, water is rarely allowed to be wild. Water is dammed, piped, filtered, and commodified—forced into a state of predictable, sanitized utility. In Hydraulic State, this structural domestication serves as a direct mirror for the human body under capitalism. Just as civil engineering straight jackets the river, social institutions discipline, measure, and tame the flesh, demanding a sterile, hyper-efficient performance of daily life.</p>
+          <p>This performance transforms the gallery into a clinical hydraulic loop. Outfitted with high-sensitivity contact microphones and submerged hydrophones, the performer initially functions as a clock work mechanism, moving to a strict, institutional cadence. The room is silent save for the amplified, mechanical rhythm of a resting heartbeat and metered water drops. Through a trajectory of gradual rebellion, the performer breaks the geometric grid, utilizing their own wet anatomy to violently disrupt the space.</p>
+          <p>Hydraulic State is a visceral refusal to be contained. It forces a confrontation with the threshold where the tamed body finally breaks its banks, reclaiming its wild, leaky, and un-bordered power.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Pat Toh</span> is a cross-disciplinary artist whose practice centres the body as a site of inquiry into how we are shaped by the systems we inhabit. Drawing from the language of fitness, endurance, and physical training, she creates stripped-back performances that explore labour, exhaustion, adaptation, and survival.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Impromptu -->
+      <article class="perf-section" id="impromptu">
+        <div class="perf-meta">
+          <span class="perf-tag">Saturday, 1 August</span>
+          <span class="perf-venue">Tugu Kunstkring Palais</span>
+        </div>
+        <h2 class="perf-title">Impromptu — A(I) Conversation with the Building</h2>
+        <div class="perf-artists">925 POETICA (Bandung) & Try Anggara (Jakarta)</div>
+        <div class="perf-visual">Impromptu</div>
+        
+        <div class="perf-desc">
+          <p><strong>What if the building refused its own history?</strong></p>
+          <p>But what is history, anyway? Impromptu invites the audience to experience Kunstkring through a performative architectural tour that gradually shifts into an unexpected conversation. What begins as a familiar lecture on the building's architecture and official history is suddenly interrupted.</p>
+          <p>The building speaks.</p>
+          <p>Through an AI-mediated voice informed by archival records and the contemporary life of Cikini, it questions the story being told. It remembers differently. It asks what has been forgotten, what has been preserved, and who gets to decide.</p>
+          <p>Impromptu stages a deliberate tension between expert and non-expert, archive and living archive, institutional narratives and the story the building refuses to accept. As the audience joins the conversation, the guided tour transforms into a negotiation between memory and history, human and non-human, certainty and uncertainty.</p>
+          <p>Is history something we inherit—or something we continually remake? Perhaps that is where a Living Museum begins.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">925 Poetica</span> (Dea Widya and Kelvin Djunaidi) are Indonesian artists whose practices explore technology, memory, performance, and cultural heritage. Widya, a spatial artist, reactivates space, archives, and oral traditions through installation and exhibition design, while Djunaidi, an intermedia artist and composer, uses sound, robotics, and AI to treat technology as an active creative participant.</p>
+            <p><span class="artist-card__name">Try Anggara</span> comes from a family deeply involved in arts. Since 2011, he has been actively engaged in dance performance, collaborating with numerous choreographers both from Indonesia and abroad.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Improvisation, Jakarta -->
+      <article class="perf-section" id="improvisation">
+        <div class="perf-meta">
+          <span class="perf-tag">Saturday, 1 August</span>
+          <span class="perf-venue">Mess Puskomlekad</span>
+        </div>
+        <h2 class="perf-title">Improvisation, Jakarta, 260801</h2>
+        <div class="perf-artists">Renick Bell (Amerika)</div>
+        <div class="perf-visual">Improvisation, Jakarta</div>
+        
+        <div class="perf-desc">
+          <p>Konduktiva is a tool for making music by writing code, built in JavaScript. Rather than arranging sounds by hand in normal music software, the user writes small programs that describe patterns of notes and rhythms, and changes them while they are playing so the music evolves live. Its creator, the artist and programmer Renick Bell, builds up loops, layers them, and transforms them on the fly, while Konduktiva keeps precise musical time and sends the notes out to sound-making programs like SuperCollider or a DAW to actually produce the audio. He performs with it in real time at algorave and experimental electronic music shows, typing and editing code on stage so the audience watches the music being written and reshaped as it happens.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Dr. Renick Bell</span> is a computer musician, programmer, and researcher based in Ho Chi Minh City, Vietnam. A pivotal figure in the global algorave movement, Bell improvises bass-heavy, generative electronic music by writing and modifying code in real-time before live audiences.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tergusur di Bawah Panji -->
+      <article class="perf-section" id="tergusur">
+        <div class="perf-meta">
+          <span class="perf-tag">Saturday, 1 August</span>
+          <span class="perf-venue">Mess Puskomlekad</span>
+        </div>
+        <h2 class="perf-title">Tergusur di Bawah Panji Adil Makmur</h2>
+        <div class="perf-artists">Wayang Kampung Sebelah (Solo)</div>
+        <div class="perf-visual">Tergusur di Bawah Panji</div>
+        
+        <div class="perf-desc">
+          <p>Wayang Kampung Sebelah is available for public performances and accepts invitations to perform at a wide range of events and occasions.</p>
+          <p>Wayang Kampung Sebelah is a collective work by a group of artists from Solo. It is a new genre of Wayang featuring stylized human-shaped puppets, portraying stories of contemporary life, accompanied by music in a combo band format.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Wayang Kampung Sebelah</span> is a collective work by a group of artists from Solo, Indonesia. Founded as a contemporary take on traditional shadow puppetry, they present stories of everyday social realities and struggles with humor, sharp commentary, and live acoustic-combo music.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Beautiful Chaos -->
+      <article class="perf-section" id="beautiful-chaos">
+        <div class="perf-meta">
+          <span class="perf-tag">Sunday, 2 August</span>
+          <span class="perf-venue">Kawasan Cikini</span>
+        </div>
+        <h2 class="perf-title">Beautiful Chaos : Kata Warga</h2>
+        <div class="perf-artists">Kelompok Pojok (Jakarta)</div>
+        <div class="perf-visual">Beautiful Chaos</div>
+        
+        <div class="perf-desc">
+          <p>Beautiful Chaos tells the stories of three performers—Dewi Sutjiati, Loudy, and Ary Satria—through their lived experiences of life in Jakarta.</p>
+          <p>Dewi is of Chinese Indonesian descent and grew up in Jelambar. Ary comes from Muara Baru in North Jakarta, while Loudy is originally from Makassar and recently relocated to South Tangerang, a city bordering Jakarta.</p>
+          <p>Intervention serves as the central concept of the performance. It suggests that the city and its inhabitants are constantly intervening in one another. These interventions unfold across social, historical, economic, and bodily dimensions, shaping both urban space and personal identity.</p>
+          <p>The performance explores how each of the three performers has experienced different forms of intervention: Dewi through the legacy of the 1998 riots, Ary through the forced eviction of his neighborhood, and Loudy through a childhood marked by constant relocation as the son of an honest police officer who was repeatedly reassigned. Together, their stories reveal how urban life is continuously shaped by forces that extend far beyond individual control.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Kelompok Pojok</span> is an independent theater group based in Bulungan, South Jakarta, founded in 2010. It focuses on exploring the possibilities of theater and organizes festivals/parades for independent theater groups and students from outside the city.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- In Flux -->
+      <article class="perf-section" id="in-flux">
+        <div class="perf-meta">
+          <span class="perf-tag">Sunday, 2 August</span>
+          <span class="perf-venue">Kawasan Cikini</span>
+        </div>
+        <h2 class="perf-title">In Flux: No Land for Mothers</h2>
+        <div class="perf-artists">Opera Aperta (Ukraina) & Studio Klampisan (Banyuwangi)</div>
+        <div class="perf-visual">In Flux</div>
+        
+        <div class="perf-desc">
+          <p>Inspired by the rituals of Seblang Bakungan, Vodinnia Kusta, and Rusalii, this performance reflects on what remains of the relationship between humans, the land, and their ancestors.</p>
+          <p>Drawing on a cross-cultural perspective, the work approaches nature as a shared space for reciprocal communication between human and more-than-human beings.</p>
+          <p>The performance also reconsiders the role of women within spiritual practices and in the context of today's environmental crisis.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Opera Aperta</span> (Julia Mykolaichuk and Yuliia Vitraniuk) are Ukrainian traditional singers and performers who blend authentic vocal traditions with contemporary and experimental practices. Together, they bring rich backgrounds in traditional singing, research, and cross-genre collaboration into their artistic practice.</p>
+            <p><span class="artist-card__name">Studio Klampisan</span> is a cross-disciplinary art collaboration platform with the community. Based in Banyuwangi, Indonesia, they create spaces where artists and residents can gather to explore the body, memory, knowledge, and local history.</p>
+            <p><span class="artist-card__name">Ukrainian Institute</span> is a state institution dedicated to spotlighting Ukrainian culture globally and nurturing profound cultural ties with other countries and peoples. Since 2018, the Institute has worked worldwide with the head office in Kyiv.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Seuduk, Semati -->
+      <article class="perf-section" id="seuduk-semati">
+        <div class="perf-meta">
+          <span class="perf-tag">Sunday, 2 August</span>
+          <span class="perf-venue">Kawasan Cikini</span>
+        </div>
+        <h2 class="perf-title">“Seuduk, Semati”</h2>
+        <div class="perf-artists">Prodi Teater IKJ dan FM Project</div>
+        <div class="perf-visual">Seuduk, Semati</div>
+        
+        <div class="perf-desc">
+          <p>This performance is rooted in the idea that a city cannot be understood solely through its grand history, monuments, or the dominant narratives that define its image—its skyscrapers, traffic congestion, floods, or relentless urban rhythm. Rather, the city's most honest memories are preserved in everyday practices that continue to be performed and unconsciously passed from one generation to the next. From this perspective, nasi uduk—commonly recognized as both a culinary staple and a symbol of everyday resilience—becomes a medium through which Jakarta can be read and understood.</p>
+          <p>Through a simple packet of nasi uduk, this work explores how space, mobility, culture, encounters, and diversity continually negotiate one another in the lives of Jakarta's residents. Every dish, recipe, ingredient, and eating habit is understood as a trace of lived social experience that contributes to shaping the city's identity. What is presented on stage is therefore not nasi uduk itself, but Jakarta as seen, remembered, and discussed through nasi uduk. Ultimately, nasi uduk becomes our way of seeing Jakarta, for within it are countless stories of habits, memories, and shared experiences among people who often live side by side without truly knowing one another.</p>
+          <p>The work draws inspiration from the spirit of lenong, Jakarta's traditional popular theatre—not simply as a theatrical form, but as a way of storytelling that is flexible, humorous, and intimately connected with its audience. Borrowing from lenong, the performance embraces spontaneity and improvisation, allowing conversations to wander freely while remaining meaningful. This sense of closeness becomes the foundation for creating theatrical events that dissolve the boundary between performers and spectators. Rather than attempting to represent Jakarta, the performance invites audiences to participate directly—responding to performers, contributing to conversations, and allowing unexpected moments to become part of the performance itself. In this spirit of uduk, theatre is understood not as a rigid performance space, but as a shared social space where performers and audiences negotiate, interact, and celebrate togetherness.</p>
+          <p>The performance space is designed to resemble a communal kitchen or the familiar nasi uduk stalls commonly found on the streets of Jakarta. Audiences are seated around a shared space, close enough to smell the food being prepared, hear the sound of sizzling pans, and meet the gaze of those seated across from them. They are not merely spectators watching a performance, but participants inhabiting a shared environment that encourages conversation, intimacy, and a collective experience of the city and its everyday life.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Fakultas Seni Pertunjukan IKJ (eRTe IKJ)</span>'s Theater Arts Study Program trains actors, directors, and creative professionals for stage and digital media, blending traditional and Western theater with acting and directing skills. It also prepares students for careers in content creation, broadcasting, and digital marketing.</p>
+            <p><span class="artist-card__name">FM Project</span> was founded by Fachrizal Mochsen, a permanent lecturer at the Theater Arts Study Program, Faculty of Performing Arts, Jakarta Institute of the Arts. In 2020, he founded the Serambi Inklusi community, a training center for people with disabilities.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pulau Tenggelam -->
+      <article class="perf-section" id="pulau-tenggelam">
+        <div class="perf-meta">
+          <span class="perf-tag">Sunday, 2 August</span>
+          <span class="perf-venue">Pulau Tenggelam to Teater Wahyu Sihombing TIM</span>
+        </div>
+        <h2 class="perf-title">Serpihan Tubuh Pulau Tenggelam</h2>
+        <div class="perf-artists">Irwan Ahmett, Tita Salina and INTERTIDAL - Jakarta</div>
+        <div class="perf-visual">Serpihan Tubuh Pulau Tenggelam</div>
+        
+        <div class="perf-desc">
+          <p>After <em>Embracing the Island</em> comes to an end, the memories carried by the body do not simply dissolve. They scatter into fragments that continue to drift. Some are carried away by the eastern wind, settling into mud or caught within the folds of clothing. Some travel with sweat as bodies embrace the trunks of dead trees. Others merge with newly reclaimed land whose boundaries are redrawn in the name of infrastructure.</p>
+          <p>What if the island's body has never truly finished its journey? Though it has disappeared from sight, its fragments continue to travel elsewhere. They move from water to mud, from mud to roots, from roots to passing bodies, until they quietly slip into dreams.</p>
+          <p>Flowing along the coast from sunrise to sunset, these estranged bodies no longer recognize the language of their own senses. They place their trust instead in the old waterways—dense, murky, and stripped of their dignity. They embrace, endure, plead, or remain silent like stone, while their shadows cross paths with other fragments that continue to divide Jakarta.</p>
+          <p>The soles of the feet, the corneas of the eyes, the pores of the skin, heavy breaths, and sweat mixed with the dust of reclaimed land all become traces of the island. They pass through the remains of demolished settlements, silted canals, invasive suckermouth catfish, and rivers burdened with waste, before arriving at places of refuge that have repeatedly altered the course of history.</p>
+        </div>
+
+        <div class="artist-card">
+          <h3 class="artist-card__title">Artist / Group Biography</h3>
+          <div class="artist-card__bio">
+            <p><span class="artist-card__name">Intertidal</span> (Irwan Ahmett and Tita Salina) is an artist duo from Jakarta who use art to trace the relationship between humans, power, nature, and history. Their practice grows through collaboration with activists, scientists, fishermen, and coastal communities, with research, travel, and direct field engagement as inseparable parts of their process.</p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    // In-page navigation and active class switching
+    const sidebarLinks = document.querySelectorAll('.perf-menu__link');
+    const sections = document.querySelectorAll('.perf-section');
+
+    // Scroll spy logic
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= (sectionTop - 150)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      sidebarLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').substring(1) === current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Make sure clicking on sidebar highlights active and scrolls nicely
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    // On hash load, scroll to the hash
+    if (window.location.hash) {
+      const activeLink = document.querySelector(`.perf-menu__link[href="${window.location.hash}"]`);
+      if (activeLink) {
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        activeLink.classList.add('active');
+      }
+    }
+  </script>
+</body>
+
+</html>
