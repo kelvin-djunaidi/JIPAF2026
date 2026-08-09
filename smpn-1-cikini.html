@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMP Negeri 1 Cikini – JIPAF 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html,
+    body {
+      width: 100%;
+      height: auto;
+      overflow-y: auto !important;
+      display: block !important;
+    }
+
+    .detail-wrap {
+      padding: 120px 6% 6% 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .back-btn {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--black);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      transition: transform 0.2s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateX(-4px);
+    }
+
+    .detail-header {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .detail-title {
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--black);
+    }
+
+    .detail-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 4px 10px;
+      border-radius: 4px;
+      width: fit-content;
+      color: var(--black);
+    }
+
+    .detail-hero-img {
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .translation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .translation-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .translation-lang {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 2px solid var(--black);
+      padding-bottom: 8px;
+      color: #666;
+    }
+
+    .translation-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .translation-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="navbar__logo" aria-label="JIPAF 2026 Home">
+      <img src="asset/LogoJPAF2026.jpeg" alt="JIPAF 2026 Logo" class="navbar__logo-img" />
+    </a>
+    <nav class="navbar__links">
+      <a href="index.html#home" class="nav-link">HOME</a>
+      <a href="index.html#news" class="nav-link active">STORIES</a>
+      <a href="index.html#events" class="nav-link">EVENTS</a>
+      <a href="index.html#about" class="nav-link">ABOUT US</a>
+      <a href="index.html#partners" class="nav-link">PARTNERS</a>
+    </nav>
+  </header>
+
+  <main class="detail-wrap">
+    <a href="index.html#news" class="back-btn">&#10229; Back to Stories</a>
+
+    <div class="detail-header">
+      <span class="detail-tag">EST. 1909</span>
+      <h1 class="detail-title">SMP Negeri 1 Cikini</h1>
+    </div>
+
+    <div class="translation-grid">
+      <div class="translation-column">
+        <span class="translation-lang">English</span>
+        <p class="translation-text">
+          The history of the construction of SMP Negeri 1 Cikini in Jakarta cannot be separated from the Dutch colonial government's Ethical Policy, one of whose primary agendas was education. Conrad Theodor van Deventer's influential 1899 essay, Een Eereschuld (A Debt of Honour), significantly shaped colonial policy by arguing that the Netherlands had a moral obligation to improve the welfare of the indigenous population, who had suffered greatly under the Cultivation System (Cultuurstelsel) that had generated enormous profits for the Dutch state.
+        </p>
+        <p class="translation-text">
+          Built around 1909, the school—originally known as Eerste School D—was among the first educational institutions established specifically for indigenous Indonesian students as a result of the Ethical Policy introduced in 1901. Following Indonesian independence, in 1947 the building was transferred to the government of the Republic of Indonesia, became a public school, and has since served as SMP Negeri 1 Jakarta.
+        </p>
+        <p class="translation-text">
+          The architects who designed the school followed the standards established by the Burgerlijke Openbare Werken (BOW), the colonial Department of Public Works, whose architectural division was headed by Simon Snuyf. Snuyf's appointment came after criticism from architect Pieter Moojen, who condemned the BOW's prevailing Empire Style architecture as "a lifeless imitation of long-dead Hellenism."
+        </p>
+        <p class="translation-text">
+          According to architectural historian Cor Passchier, the design of SMP Negeri 1 reflects the principles of Indische Architecture, both in its appearance and its use of materials. Features such as the partially timber façade, open galleries, deep overhanging roofs, and cross ventilation represented progressive architectural responses to the tropical climate and were considered contemporary innovations at the time. More broadly, the building demonstrates an increasing incorporation of vernacular influences, responding to Moojen's criticism of the earlier rigid and formal architectural language employed by the BOW before Snuyf's tenure. Among Simon Snuyf's notable works is Jatinegara Railway Station, inaugurated in October 1909.
+        </p>
+        <p class="translation-text">
+          Snuyf himself argued that, after more than three centuries of colonial rule, Dutch colonial architecture lacked a genuine national identity. While the Ethical Policy promoted education as a means of social reform, it also indirectly encouraged an architectural approach that embraced vernacular principles—drawing upon local materials, climatic conditions, and spatial traditions—to establish a distinctive architectural identity rooted in its local context.
+        </p>
+        <p class="translation-text">
+          The T-shaped plan of SMP Negeri 1, with an auxiliary wing adjoining the main building, has been designated as a Category A Cultural Heritage Building and remains remarkably well preserved today. Looking back, it was Pieter Moojen who later advocated for the legal protection of colonial-era architecture through the Monumenten Ordonnantie of 1931, recognizing these buildings as an important part of the architectural heritage and historical identity of the Dutch East Indies.
+        </p>
+        <p class="translation-text">
+          Although the Ethical Policy (Ethische Politiek) is commonly associated with 1901, it was not immediately enacted as a formal law. Rather, it became the guiding policy direction of the Dutch colonial administration following Queen Wilhelmina's Speech from the Throne (Troonrede) on 17 September 1901, in which the Netherlands acknowledged its moral responsibility (een eerschuld or "debt of honour") toward the people of the Dutch East Indies. The policy was subsequently implemented through a series of administrative programs focusing on education, irrigation, and migration (transmigration) rather than through a single legislative act.
+        </p>
+        <p class="translation-text">
+          No archival document has yet been found identifying the specific architect of the SMP Negeri 1 building. Based on its period of construction (c. 1909), architectural characteristics, and the organizational structure of the Burgerlijke Openbare Werken (BOW), the building was most likely constructed according to standardized BOW designs developed under the leadership of Simon Snuyf, who headed the Architectural Division of BOW during this period. This attribution should therefore be understood as an informed historical inference rather than definitive authorship.
+        </p>
+      </div>
+
+      <div class="translation-column">
+        <span class="translation-lang">Bahasa Indonesia</span>
+        <p class="translation-text">
+          Sejarah pembangunan SMP Negeri 1 Cikini di Jakarta tidak dapat dipisahkan dari Politik Etis pemerintah kolonial Belanda, yang salah satu agenda utamanya adalah pendidikan. Esai berpengaruh Conrad Theodor van Deventer pada tahun 1899, Een Eereschuld (Hutang Budi), secara signifikan membentuk kebijakan kolonial dengan berpendapat bahwa Belanda memiliki kewajiban moral untuk meningkatkan kesejahteraan penduduk pribumi, yang telah sangat menderita di bawah Sistem Tanam Paksa (Cultuurstelsel) yang telah menghasilkan keuntungan sangat besar bagi negara Belanda.
+        </p>
+        <p class="translation-text">
+          Dibangun sekitar tahun 1909, sekolah ini—awalnya dikenal sebagai Eerste School D—adalah salah satu lembaga pendidikan pertama yang didirikan khusus untuk siswa pribumi Indonesia sebagai hasil dari Politik Etis yang diperkenalkan pada tahun 1901. Setelah kemerdekaan Indonesia, pada tahun 1947 bangunan ini diserahkan kepada pemerintah Republik Indonesia, menjadi sekolah negeri, dan sejak itu berfungsi sebagai SMP Negeri 1 Jakarta.
+        </p>
+        <p class="translation-text">
+          Arsitek yang merancang sekolah ini mengikuti standar yang ditetapkan oleh Burgerlijke Openbare Werken (BOW), Departemen Pekerjaan Umum kolonial, yang divisi arsitekturnya dipimpin oleh Simon Snuyf. Penunjukan Snuyf dilakukan setelah adanya kritik dari arsitek Pieter Moojen, yang mengecam arsitektur Gaya Kekaisaran (Empire Style) yang mendominasi BOW saat itu sebagai "peniruan tak bernyawa dari Helenisme yang telah lama mati."
+        </p>
+        <p class="translation-text">
+          Menurut sejarawan arsitektur Cor Passchier, desain SMP Negeri 1 mencerminkan prinsip-prinsip Arsitektur Indische, baik dalam tampilan maupun penggunaan bahannya. Fitur-fitur seperti fasad sebagian kayu, galeri terbuka, atap lebar yang menjorok ke luar, dan ventilasi silang mewakili respons arsitektur progresif terhadap iklim tropis dan dianggap sebagai inovasi kontemporer pada masa itu. Secara lebih luas, bangunan ini menunjukkan peningkatan penggabungan pengaruh vernakular, menanggapi kritik Moojen terhadap bahasa arsitektur kaku dan formal sebelumnya yang digunakan oleh BOW sebelum masa jabatan Snuyf. Di antara karya penting Simon Snuyf adalah Stasiun Kereta Api Jatinegara, yang diresmikan pada Oktober 1909.
+        </p>
+        <p class="translation-text">
+          Snuyf sendiri berpendapat bahwa, setelah lebih dari tiga abad pemerintahan kolonial, arsitektur kolonial Belanda kekurangan identitas nasional yang sejati. Sementara Politik Etis mempromosikan pendidikan sebagai sarana reformasi sosial, kebijakan ini juga secara tidak langsung mendorong pendekatan arsitektur yang merangkul prinsip-prinsip vernakular—memanfaatkan bahan lokal, kondisi iklim, dan tradisi spasial—untuk menetapkan identitas arsitektur khas yang berakar pada konteks lokalnya.
+        </p>
+        <p class="translation-text">
+          Rencana berbentuk T dari SMP Negeri 1, dengan sayap tambahan yang berdampingan dengan bangunan utama, telah ditetapkan sebagai Bangunan Cagar Budaya Kategori A dan tetap terpelihara dengan sangat baik hingga hari ini. Menengok ke belakang, Pieter Moojen-lah yang kemudian mengadvokasi perlindungan hukum bagi arsitektur era kolonial melalui Monumenten Ordonnantie tahun 1931, yang mengakui bangunan-bangunan ini sebagai bagian penting dari warisan arsitektur dan identitas sejarah Hindia Belanda.
+        </p>
+        <p class="translation-text">
+          Meskipun Politik Etis (Ethische Politiek) umumnya dikaitkan dengan tahun 1901, kebijakan ini tidak segera disahkan sebagai undang-undang formal. Sebaliknya, hal ini menjadi arah kebijakan panduan administrasi kolonial Belanda setelah Pidato Takhta Ratu Wilhelmina (Troonrede) pada tanggal 17 September 1901, di mana Belanda mengakui tanggung jawab moralnya (een eerschuld atau "hutang budi") terhadap rakyat Hindia Belanda. Kebijakan tersebut selanjutnya diimplementasikan melalui serangkaian program administratif yang berfokus pada pendidikan, irigasi, dan migrasi (transmigrasi) daripada melalui undang-undang tunggal.
+        </p>
+        <p class="translation-text">
+          Belum ada dokumen arsip yang ditemukan yang mengidentifikasi arsitek spesifik dari bangunan SMP Negeri 1. Berdasarkan periode pembangunannya (sekitar 1909), karakteristik arsitektur, dan struktur organisasi Burgerlijke Openbare Werken (BOW), bangunan ini kemungkinan besar dibangun sesuai dengan desain standar BOW yang dikembangkan di bawah kepemimpinan Simon Snuyf, yang mengepalai Divisi Arsitektur BOW selama periode ini. Atribusi ini oleh karena itu harus dipahami sebagai kesimpulan sejarah yang terinformasi dan bukan sebagai kepenulisan definitif.
+        </p>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>
